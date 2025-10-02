@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Azure: Login",
+      "type": "shell",
+      "command": "az login",
+      "problemMatcher": []
+    },
+    {
+      "label": "Deploy: App Service (swap staging\u2192prod)",
+      "type": "shell",
+      "command": "az webapp deployment slot swap -g rg-az204 -n ${input:webapp} --slot staging --target-slot production",
+      "problemMatcher": []
+    },
+    {
+      "label": "Create RG (westeurope)",
+      "type": "shell",
+      "command": "az group create --name rg-az204 --location westeurope",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "webapp",
+      "type": "promptString",
+      "description": "Podaj nazw\u0119 Web App"
+    }
+  ]
+}
